@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Find Your Dream Job</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            background-color: #ff5252;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .job-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .job-company {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .job-details {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .job-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .job-location, .job-salary {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .features {
+            background-color: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .search-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .search-form input, .search-form select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                margin-top: 20px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">JobPortal</div>
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#companies">Companies</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li id="login-item"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Find Your Dream Job</h1>
+                <p>Connect with top companies and discover opportunities that match your skills and aspirations.</p>
+                <div>
+                    <a href="#jobs" class="btn">Browse Jobs</a>
+                    <a href="#register" class="btn btn-secondary">Get Started</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container">
+                <form class="search-form">
+                    <input type="text" placeholder="Job title, keywords, or company" id="search-input">
+                    <select id="location-select">
+                        <option value="">All Locations</option>
+                        <option value="delhi">New Delhi</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="goa">Goa</option>
+                        <option value="lucknow">Lucknow</option>
+                        <option value="assam">Assam</option>
+                        <option value="mp">Madhya Pradesh</option>
+                    </select>
+                    <select id="category-select">
+                        <option value="">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="finance">Finance</option>
+                        <option value="design">Design</option>
+                    </select>
+                    <button type="submit" class="btn">Search Jobs</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="jobs" class="section">
+            <div class="container">
+                <h2>Featured Jobs</h2>
+                <div class="jobs-grid" id="jobs-container"></div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>10,000+</h3>
+                        <p>Active Jobs</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5,000+</h3>
+                        <p>Companies</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50,000+</h3>
+                        <p>Candidates</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>95%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features section">
+            <div class="container">
+                <h2>Why Choose JobPortal?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-search"></i>
+                        <h3>Smart Search</h3>
+                        <p>Find the perfect job with our advanced search and filtering options.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Top Companies</h3>
+                        <p>Connect with leading companies and startups from around the world.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Career Growth</h3>
+                        <p>Access resources and tools to advance your career and skills.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with enterprise-grade security measures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 JobPortal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register as Candidate</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="experience">Years of Experience</label>
+                    <select id="experience">
+                        <option value="0-1">0-1 years</option>
+                        <option value="1-3">1-3 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="5+">5+ years</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="skills">Skills</label>
+                    <input type="text" id="skills" placeholder="e.g., JavaScript, Python, React">
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Login state check
+        document.addEventListener("DOMContentLoaded", () => {
+            const nav = document.getElementById("nav-links");
+            const token = localStorage.getItem("token");
+            const name = localStorage.getItem("userName");
+
+            if (token && name) {
+                nav.innerHTML = `
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#jobs">Jobs</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li style="font-weight:bold;">Hello, ${name}</li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                `;
+
+                document.getElementById("logoutBtn").onclick = function(e){
+                    e.preventDefault();
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("userName");
+                    window.location.reload();
+                };
+            }
+        });
+
+        const jobs = [
+            { id: 1, title: "Senior Frontend Developer", company: "TechCorp", location: "Mumbai, India", salary: "₹1,20,000 - ₹1,50,000", type: "Full-time", description: "We are looking for a Senior Frontend Developer to join our dynamic team...", posted: "2 days ago" },
+            { id: 2, title: "UX/UI Designer", company: "DesignStudio", location: "New Delhi, India", salary: "₹80,000 - ₹1,00,000", type: "Full-time", description: "Create beautiful and intuitive user experiences for our clients...", posted: "1 week ago" },
+            { id: 3, title: "Data Scientist", company: "DataTech", location: "Goa, India", salary: "₹1,10,000 - ₹1,40,000", type: "Full-time", description: "Analyze complex datasets and build predictive models...", posted: "3 days ago" },
+            { id: 4, title: "Marketing Manager", company: "GrowthCo", location: "Lucknow, India", salary: "₹90,000 - ₹1,20,000", type: "Full-time", description: "Drive marketing campaigns and grow our brand presence...", posted: "5 days ago" },
+            { id: 5, title: "DevOps Engineer", company: "CloudSys", location: "Assam, India", salary: "₹1,30,000 - ₹1,60,000", type: "Full-time", description: "Manage our cloud infrastructure and deployment pipelines...", posted: "1 day ago" },
+            { id: 6, title: "Product Manager", company: "InnovateLabs", location: "Madhya Pradesh, India", salary: "₹1,00,000 - ₹1,30,000", type: "Full-time", description: "Lead product development from ideation to launch...", posted: "4 days ago" }
+        ];
+
+        function displayJobs(jobsToShow = jobs) {
+            const jobsContainer = document.getElementById('jobs-container');
+            jobsContainer.innerHTML = '';
+
+            jobsToShow.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.innerHTML = `
+                    <h3>${job.title}</h3>
+                    <div class="job-company">${job.company}</div>
+                    <div class="job-details">${job.description.substring(0, 100)}...</div>
+                    <div class="job-meta">
+                        <span class="job-location">${job.location}</span>
+                        <span class="job-salary">${job.salary}</span>
+                    </div>
+                    <button class="btn" onclick="applyForJob(${job.id})">Apply Now</button>
+                `;
+                jobsContainer.appendChild(jobCard);
+            });
+        }
+
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const location = document.getElementById('location-select').value;
+            const category = document.getElementById('category-select').value;
+
+            let filteredJobs = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
+                                    job.company.toLowerCase().includes(searchTerm) ||
+                                    job.description.toLowerCase().includes(searchTerm);
+                const matchesLocation = !location || job.location.toLowerCase().includes(location.replace('-', ' '));
+                const matchesCategory = !category || job.title.toLowerCase().includes(category.toLowerCase());
+
+                return matchesSearch && matchesLocation && matchesCategory;
+            });
+
+            displayJobs(filteredJobs);
+        });
+
+        const modal = document.getElementById('register-modal');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        document.querySelector('a[href="#register"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.style.display = 'block';
+        });
+
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration successful! We will contact you soon.');
+            modal.style.display = 'none';
+            this.reset();
+        });
+
+        function applyForJob(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            alert(`Application submitted for ${job.title} at ${job.company}!`);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        displayJobs();
+    </script>
+</body>
+</html>
