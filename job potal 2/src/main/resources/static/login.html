@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Job Portal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box {
+            width: 350px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .form-group { margin-bottom: 15px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.85);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+        }
+        input:focus {
+            border: 2px solid #667eea;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #ff5252;
+        }
+        .error {
+            color: #ffdfdf;
+            background: rgba(255,0,0,0.25);
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+            display: none;
+        }
+        p {
+            color: #fff;
+            text-align: center;
+            margin-top: 12px;
+        }
+        a {
+            color: #ffe082;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Login</h2>
+    <div id="error" class="error"></div>
+    <form id="login-form">
+        <div class="form-group">
+            <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <button class="btn" type="submit">Login</button>
+    </form>
+    <p>
+        New here? <a href="register.html">Register</a>
+    </p>
+</div>
+
+<script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errorDiv = document.getElementById('error');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        const body = {
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.name);
+                window.location.href = "job-portal.html";
+            } else {
+                const msg = await res.text();
+                errorDiv.textContent = msg || 'Invalid credentials';
+                errorDiv.style.display = 'block';
+            }
+        } catch (err) {
+            errorDiv.textContent = 'Network error';
+            errorDiv.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>
